@@ -1,0 +1,95 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+#box {
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+}
+
+#box > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid black;
+  padding: 4px;
+  min-height: 100px;
+  font-size: xx-large;
+  font-weight: 700;
+  font-family: monospace;
+  font-weight: 700;
+  font-size: 40px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: #11e2f5;
+  color: var(--black);
+  font-size: 48px;
+  line-height: 1.2;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  padding-left: 500px;
+  padding-top: 20px;
+}
+
+#game {
+  text-align: center;
+  flex-direction: column;
+}
+
+.title {
+  display: flex;
+}
+
+.problem {
+  background-color: #2592f9;
+  text-align: center;
+  width: 400px;
+  color: yellow;
+  font-size: 48px;
+  font-weight: 700;
+  padding: 20px 60px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+.status {
+  background: #f28c8c;
+  flex-direction: column;
+  text-align: center;
+  width: 120px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: yellow;
+}
+
+.statuss {
+  background: #f28c8c;
+  flex-direction: column;
+  text-align: center;
+  width: 120px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: yellow;
+}
+
+.s-status {
+  background: #f28c8c;
+  flex-direction: column;
+  text-align: center;
+  width: 120px;
+  padding: 8px 15px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: yellow;
+}
