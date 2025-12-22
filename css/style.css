@@ -1,95 +1,286 @@
+:root {
+  --bg: #1923dc;
+  --card: #b7f313;
+  --red: #15ed56;
+  --red-dark: #4f7a00;
+  --text: #f5f5f5;
+  --muted: #af9ca8;
+}
+
 * {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-#box {
-  display: grid;
-  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+main {
+  background: radial-gradient(circle at top, #120000, #0b0b0f);
+  height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+  font-family: system-ui, sans-serif;
+  color: var(--text);
 }
 
-#box > span {
+.start {
+  position: absolute;
+  top: 0;
+  display: flex;
+  align-items: end;
+  height: 100vh;
+  justify-content: center;
+  width: 100%;
+  padding: 20px;
+  transform: translateY(0);
+  z-index: 11;
+}
+
+.continue-button {
+  padding: 15px 20px;
+  background: var(--card);
+  border: none;
+  font-size: 16px;
+  color: var(--text);
+  letter-spacing: 2px;
+  border-radius: 10px;
+}
+
+.continue-button:hover {
+  background: var(--red-dark);
+  transition: 0.5s;
+  cursor: pointer;
+}
+
+.main {
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+}
+
+.header {
+  padding-top: 100px;
+  padding-bottom: 50px;
+}
+
+.hero {
+  padding: 28px;
+  border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid black;
-  padding: 4px;
-  min-height: 100px;
-  font-size: xx-large;
-  font-weight: 700;
-  font-family: monospace;
-  font-weight: 700;
-  font-size: 40px;
+  background: linear-gradient(145deg, #0f0f14, #050507);
+  box-shadow: inset 0 0 20px rgba(225, 6, 0, 0.25),
+    0 0 30px rgba(225, 6, 0, 0.15);
+  border: 1px solid rgba(225, 6, 0, 0.4);
 }
 
-body {
+.stats {
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  background-color: #11e2f5;
-  color: var(--black);
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  padding: 0 10px;
+}
+
+.stats h2 {
+  font-size: 18px;
+  color: var(--muted);
+}
+
+#mathProblem {
   font-size: 48px;
+  font-weight: 700;
+  color: var(--red);
+  text-shadow: 0 0 12px rgba(225, 6, 0, 0.8);
+}
+
+#box {
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(4, 1fr);
+  gap: 10px;
+  padding: 12px;
+  position: relative;
+  z-index: 5;
+}
+
+#box > .span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  background: linear-gradient(145deg, #14141a, #0a0a0e);
+  border-radius: 14px;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid rgba(225, 6, 0, 0.25);
+  color: var(--text);
+  transition: 0.25s;
+  box-shadow: inset 0 0 12px rgba(225, 6, 0, 0.15);
+}
+
+#box > span:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 25px rgba(225, 6, 0, 0.6), inset 0 0 20px rgba(225, 6, 0, 0.3);
+}
+
+#box > span:active {
+  transform: scale(0.95);
+}
+
+#box > span:nth-child(2) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+
+#box > span:nth-child(4) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(5) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(7) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(10) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(12) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(13) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+#box > span:nth-child(15) {
+  background: var(--red-dark);
+  color: var(--text);
+}
+
+.loader {
+  background-color: var(--bg);
+  position: fixed;
+  pointer-events: none;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  transform: translateY(0);
+  overflow: hidden;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.loader.hide {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+.glitch {
+  font-size: 50px;
+  font-weight: 700;
   line-height: 1.2;
+  color: #fff;
+  letter-spacing: 5px;
+  z-index: 1;
+  animation: shift 1s ease-in-out infinite alternate;
 }
 
-.container {
-  display: flex;
-  flex-direction: column;
-  padding-left: 500px;
-  padding-top: 20px;
+.glitch:before,
+.glitch:after {
+  display: block;
+  content: attr(data-glitch);
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0.8;
 }
 
-#game {
-  text-align: center;
-  flex-direction: column;
+.glitch:before {
+  animation: glitch 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+  color: #8b00ff;
+  z-index: -1;
 }
 
-.title {
-  display: flex;
+.glitch:after {
+  animation: glitch 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94) reverse both
+    infinite;
+  color: #00e571;
+  z-index: -2;
 }
 
-.problem {
-  background-color: #2592f9;
-  text-align: center;
-  width: 400px;
-  color: yellow;
-  font-size: 48px;
-  font-weight: 700;
-  padding: 20px 60px;
-  border-radius: 20px;
-  margin-bottom: 15px;
+@keyframes glitch {
+  0% {
+    transform: translate(0);
+  }
+
+  20% {
+    transform: translate(-3px, 3px);
+  }
+
+  40% {
+    transform: translate(-3px, -3px);
+  }
+
+  60% {
+    transform: translate(3px, 3px);
+  }
+
+  80% {
+    transform: translate(3px, -3px);
+  }
+
+  to {
+    transform: translate(0);
+  }
 }
 
-.status {
-  background: #f28c8c;
-  flex-direction: column;
-  text-align: center;
-  width: 120px;
-  padding: 8px 10px;
-  border-radius: 10px;
-  font-size: 16px;
-  color: yellow;
-}
+@keyframes shift {
+  0%,
+  40%,
+  44%,
+  58%,
+  61%,
+  65%,
+  69%,
+  73%,
+  100% {
+    transform: skewX(0deg);
+  }
 
-.statuss {
-  background: #f28c8c;
-  flex-direction: column;
-  text-align: center;
-  width: 120px;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-size: 16px;
-  color: yellow;
-}
+  41% {
+    transform: skewX(10deg);
+  }
 
-.s-status {
-  background: #f28c8c;
-  flex-direction: column;
-  text-align: center;
-  width: 120px;
-  padding: 8px 15px;
-  border-radius: 10px;
-  font-size: 16px;
-  color: yellow;
+  42% {
+    transform: skewX(-10deg);
+  }
+
+  59% {
+    transform: skewX(40deg) skewY(10deg);
+  }
+
+  60% {
+    transform: skewX(-40deg) skewY(-10deg);
+  }
+
+  63% {
+    transform: skewX(10deg) skewY(-5deg);
+  }
+
+  70% {
+    transform: skewX(-50deg) skewY(-20deg);
+  }
+
+  71% {
+    transform: skewX(10deg) skewY(-10deg);
+  }
 }
